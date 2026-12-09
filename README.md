@@ -1,6 +1,6 @@
 # Loja Web — PostgreSQL, Filters, Listeners e Checkout
 
-**Aluno:** _(preencha com seu nome)_
+**Aluno:** Zuilton Chagas
 **Disciplina:** Programação para Web I
 
 Loja virtual em Java Web (Servlets + JSP/JSTL, Tomcat 9, Java 21). Os dados vêm de um **PostgreSQL** via JDBC/DAO; o usuário (`usuarioLogado`) e o carrinho (`carrinho`) ficam na `HttpSession`; um **Servlet Filter** protege as páginas restritas; **Listeners** registram o início da aplicação e contam as sessões ativas; e o **checkout** grava o pedido e seus itens em uma única transação JDBC.
