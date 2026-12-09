@@ -9,13 +9,13 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Acesso à tabela "produtos" via JDBC. Substitui o antigo ProdutoMemoriaRepository. */
+/** Acesso à tabela "produto" via JDBC. Substitui o antigo ProdutoMemoriaRepository. */
 public class ProdutoDAO {
 
     private static final String COLUNAS = "id, nome, descricao, icone, preco";
 
     public List<Produto> listarTodos() {
-        String sql = "SELECT " + COLUNAS + " FROM produtos ORDER BY id";
+        String sql = "SELECT " + COLUNAS + " FROM produto WHERE ativo = TRUE ORDER BY id";
         List<Produto> produtos = new ArrayList<>();
         try (Connection con = new ConnectionFactory().getConnection();
              PreparedStatement stmt = con.prepareStatement(sql);
@@ -31,7 +31,7 @@ public class ProdutoDAO {
 
     /** Retorna o produto ou null se o id não existir. */
     public Produto buscarPorId(int id) {
-        String sql = "SELECT " + COLUNAS + " FROM produtos WHERE id = ?";
+        String sql = "SELECT " + COLUNAS + " FROM produto WHERE id = ? AND ativo = TRUE";
         try (Connection con = new ConnectionFactory().getConnection();
              PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setInt(1, id);

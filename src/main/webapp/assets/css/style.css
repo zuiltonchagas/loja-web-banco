@@ -389,3 +389,11 @@ footer {
 .campo input { padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
 .mensagem { padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; }
 .mensagem.erro { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6cb; }
+
+/* ===== Checkout / pedido ===== */
+.tabela-itens { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.tabela-itens th, .tabela-itens td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+.tabela-itens th { font-size: 0.85rem; color: #555; }
+.mensagem.sucesso { background: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; }
+.rodape-info { margin-top: 6px; font-size: 0.85rem; opacity: 0.85; display: flex; gap: 18px; flex-wrap: wrap; }
+.card + .card, .card + form { margin-top: 16px; }

@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -26,7 +27,7 @@
 <div class="container sessao-usuario">
     <c:choose>
         <c:when test="${not empty sessionScope.usuarioLogado}">
-            <span class="saudacao">Olá, <c:out value="${sessionScope.usuarioLogado.nome}"/>!</span>
+            <span class="saudacao">Olá, <c:out value="${sessionScope.usuarioLogado.nome}"/></span>
             <form action="logout" method="post" class="form-sair">
                 <button type="submit" class="btn btn-secundario">Sair</button>
             </form>
@@ -71,6 +72,14 @@
     </section>
 </main>
 
-<footer><div class="container">Programação para Web I</div></footer>
+<footer>
+    <div class="container">
+        Programação para Web I
+        <div class="rodape-info">
+            <span>Aplicação iniciada em: <fmt:formatDate value="${applicationScope.inicioAplicacao}" pattern="dd/MM/yyyy HH:mm:ss"/></span>
+            <span>Sessões ativas: <c:out value="${applicationScope.sessoesAtivas}"/></span>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

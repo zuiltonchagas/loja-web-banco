@@ -53,6 +53,9 @@
             <h3>Resumo do pedido</h3>
             <div class="resumo-linha"><span>Itens</span><strong>${quantidadeTotal}</strong></div>
             <div class="resumo-linha total"><span>Total</span><strong><fmt:formatNumber value="${valorTotal}" type="currency"/></strong></div>
+            <c:if test="${not empty itens}">
+                <a class="btn btn-primario btn-bloco" href="${pageContext.request.contextPath}/checkout">Finalizar compra</a>
+            </c:if>
             <a class="btn btn-secundario btn-bloco" href="${pageContext.request.contextPath}/produtos">Continuar comprando</a>
             <button class="btn btn-perigo btn-bloco" type="button" id="btn-limpar">Limpar carrinho</button>
         </aside>

@@ -5,6 +5,7 @@
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
   "postStartCommand": "docker compose up -d --build",
+  "postAttachCommand": "gh codespace ports visibility 8081:public -c \"$CODESPACE_NAME\" || true",
   "forwardPorts": [8081],
   "portsAttributes": {
     "8081": {

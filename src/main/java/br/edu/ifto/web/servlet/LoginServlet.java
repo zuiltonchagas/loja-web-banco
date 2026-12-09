@@ -1,6 +1,7 @@
 package br.edu.ifto.web.servlet;
 
 import br.edu.ifto.web.dao.UsuarioDAO;
+import br.edu.ifto.web.filter.AutenticacaoFilter;
 import br.edu.ifto.web.model.Usuario;
 
 import javax.servlet.ServletException;
@@ -14,7 +15,7 @@ import java.io.IOException;
 
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
-    public static final String ATRIBUTO_USUARIO = "usuarioLogado";
+    public static final String ATRIBUTO_USUARIO = AutenticacaoFilter.ATRIBUTO_USUARIO;
 
     private final UsuarioDAO repository = new UsuarioDAO();
 
@@ -25,7 +26,6 @@ public class LoginServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        req.setCharacterEncoding("UTF-8");
         String email = req.getParameter("email");
         String senha = req.getParameter("senha");
 

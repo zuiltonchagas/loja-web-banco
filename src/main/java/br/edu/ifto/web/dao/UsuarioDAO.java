@@ -7,7 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/** Acesso à tabela "usuarios" via JDBC. Substitui o antigo UsuarioMemoriaRepository. */
+/** Acesso à tabela "usuario" via JDBC. Substitui o antigo UsuarioMemoriaRepository. */
 public class UsuarioDAO {
 
     /**
@@ -16,8 +16,8 @@ public class UsuarioDAO {
      */
     public Usuario autenticar(String email, String senha) {
         if (email == null || senha == null) return null;
-        String sql = "SELECT id, nome, email FROM usuarios " +
-                     "WHERE LOWER(email) = LOWER(?) AND senha = crypt(?, senha)";
+        String sql = "SELECT id, nome, email FROM usuario " +
+                     "WHERE LOWER(email) = LOWER(?) AND ativo = TRUE AND senha = crypt(?, senha)";
         try (Connection con = new ConnectionFactory().getConnection();
              PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, email.trim());
