@@ -2,7 +2,9 @@
   "name": "Loja Web (Java 21 + Docker)",
   "image": "mcr.microsoft.com/devcontainers/java:21",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": false
+    }
   },
   "postStartCommand": "docker compose up -d --build",
   "postAttachCommand": "gh codespace ports visibility 8081:public -c \"$CODESPACE_NAME\" || true",
